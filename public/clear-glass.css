@@ -1,0 +1,381 @@
+/* Web adaptation of Apple's HIG Materials: clear over imagery, regular for
+   text-heavy controls. Neutral transmission, edge light, and separate content.
+   https://developer.apple.com/design/human-interface-guidelines/materials */
+:root {
+  --ink: #f7f7f7;
+  --muted: #d0d0d0;
+  --line: rgb(255 255 255 / .24);
+  --glass-fill: linear-gradient(145deg, rgb(255 255 255 / .15), rgb(255 255 255 / .035) 42%, rgb(255 255 255 / .065));
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / .65), inset 1px 0 0 rgb(255 255 255 / .2), inset -1px -1px 0 rgb(255 255 255 / .08), 0 12px 32px rgb(0 0 0 / .16);
+}
+.topbar, .brief-note, .paper, .fragment-box, .left-column > .material-shelf,
+.material-card, .history-panel, dialog, #loading {
+  background: var(--glass-fill);
+  color: var(--ink);
+  border-color: rgb(255 255 255 / .3);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(115%);
+  backdrop-filter: blur(22px) saturate(115%);
+}
+.topbar, dialog, .history-panel {
+  -webkit-backdrop-filter: blur(32px) saturate(110%) brightness(.8);
+  backdrop-filter: blur(32px) saturate(110%) brightness(.8);
+}
+dialog {border-radius:28px; padding:28px; box-shadow:var(--glass-shadow), 0 32px 90px #0004}
+dialog::backdrop, .scrim, .scrim:hover {
+  background:rgb(0 0 0 / .22);
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+}
+.paper {background:rgb(255 255 255 / .018); backdrop-filter:none; -webkit-backdrop-filter:none}
+.paper:before {border-color:rgb(255 255 255 / .12)}
+.stage, .comparison-image {background:transparent; box-shadow:none}
+.comparison-image {border-color:rgb(255 255 255 / .14); border-radius:16px}
+.fragment-box {
+  box-shadow:var(--glass-shadow), 0 4px 0 rgb(255 255 255 / .1), 0 7px 0 rgb(0 0 0 / .13), 0 20px 28px rgb(0 0 0 / .2);
+}
+.fragment-box:before {
+  background:linear-gradient(145deg, rgb(0 0 0 / .12), rgb(255 255 255 / .025));
+  border-color:rgb(255 255 255 / .19);
+  box-shadow:inset 0 5px 12px #0002, inset 0 -1px 0 #ffffff24;
+}
+.fragment-box:after {border-color:#ffffff32; border-bottom-color:#ffffff26}
+.fragment-box.piece-return-ready {background:rgb(255 255 255 / .18); border-color:#ffffffa0}
+.puzzle-slot {isolation:isolate}
+.puzzle-slot:before {
+  content:''; position:absolute; inset:-8px -4px; z-index:-1; pointer-events:none;
+  background:linear-gradient(135deg,#ffffff16,#ffffff04);
+  clip-path:polygon(6% 5%,39% 5%,39% 0,50% 0,50% 5%,97% 5%,97% 38%,92% 38%,92% 52%,97% 52%,97% 95%,56% 95%,56% 89%,47% 89%,47% 95%,3% 95%,3% 63%,8% 63%,8% 49%,3% 49%,3% 5%);
+  -webkit-backdrop-filter:blur(12px) saturate(105%);
+  backdrop-filter:blur(12px) saturate(105%);
+}
+.puzzle-slot .piece-shape path.glass-body,
+.puzzle-slot.occupied .piece-shape path.glass-body,
+.puzzle-slot.mixed .piece-shape path.glass-body,
+.has-base-image .on-picture .piece-shape path.glass-body {
+  fill:var(--piece-fill); fill-opacity:.33; stroke:var(--piece-rim); stroke-opacity:.8;
+}
+.puzzle-slot .piece-shape path.glass-rim {fill:none; stroke:#fff; stroke-opacity:.16; stroke-width:3}
+.piece-shape {filter:drop-shadow(0 5px 9px #0003)}
+.puzzle-slot.drop-target .piece-shape path.glass-body,
+.puzzle-slot.file-drop-target .piece-shape path.glass-body {fill:#ffffff40; stroke:#fff}
+.puzzle-slot.selected-target .piece-shape path {stroke:#fff}
+.stage.piece-drop-ready, .stage.file-drop-target, .material-shelf.file-drop-target {background:#ffffff0d; outline-color:#ffffff90}
+.empty-slot, .slot-material, .has-base-image .on-picture .slot-material,
+input:not([type=file]), textarea, select, pre, #copy-prompt, .mix-control {
+  background:rgb(255 255 255 / .055);
+  color:#f5f5f5;
+  border-color:rgb(255 255 255 / .23);
+  box-shadow:inset 0 1px 1px #ffffff12;
+}
+.empty-slot:hover, button:hover, .table-tools button:hover {background:#ffffff16; color:#fff}
+.brief-note textarea {background:transparent; box-shadow:none; border:0}
+.brief-note #attach, .material-shelf > .add-material {background:#ffffff08; color:#f2f2f2; border-color:#ffffff35}
+.primary, .primary:hover, .drag-ghost {
+  background:linear-gradient(150deg,#ffffff40,#ffffff14 55%,#ffffff24);
+  color:#fff; border-color:#ffffff70; text-shadow:0 1px 3px #0003;
+  box-shadow:inset 0 1px 1px #ffffffa0,inset 0 -1px 1px #ffffff20,0 4px 12px #0002;
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+}
+.primary:hover {background:linear-gradient(150deg,#ffffff50,#ffffff22 55%,#ffffff30)}
+.primary:disabled {background:#ffffff06; border-color:#ffffff19; color:#ffffff60; box-shadow:none}
+.mix-knob {background:linear-gradient(110deg,#fff,#ffffff90); border-color:#fff; box-shadow:0 2px 5px #0003}
+.wordmark h1,.wordmark svg,.top-actions > button:not(.primary),.table-tools button,
+.box-heading h2,.piece-heading h2,.piece-heading svg,.piece-heading .slot-upload,
+.shelf-heading h2,.material-copy strong,.panel-heading h2,.dialog-heading h2,
+.history-item strong,.comparison-grid figcaption,.note-heading label,.note-heading button {
+  color:#f4f4f4; stroke:currentColor;
+}
+.top-actions #save-status,.top-actions #history-count,.material-copy small,
+.material-edit,.piece-heading > span,.slot-mono,.piece-toggle,.piece-weight,
+.mix-values,.slot-material button,.panel-heading button,.dialog-heading button,
+.reference-row button,label,#compare-empty,.history-item small,#history-empty,
+.paper figcaption,.paper #result-meta {color:#d0d0d0}
+.brief-note textarea::placeholder {color:#ffffff90}
+.piece-resize {color:#fff}
+.history-item[aria-pressed=true], .top-actions > button:not(.primary):hover {background:#ffffff16; border-color:#ffffff40}
+.material-card:has(.material-select[aria-pressed=true]) {outline-color:#ffffffa0; box-shadow:var(--glass-shadow)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible {outline-color:#fff}
+.category-toolbar {display:flex; align-items:center; gap:8px; width:100%}
+.category-toolbar select {min-width:0; flex:1; padding:7px 10px; border:1px solid #ffffff30; border-radius:9px; font:inherit; font-size:11px}
+.category-toolbar button {font-size:11px; white-space:nowrap; color:#eee}
+.category-toolbar option {background:#383838; color:#fff}
+#category-dialog {width:360px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .topbar,.fragment-box,.brief-note,.material-card,.left-column > .material-shelf,dialog,.history-panel,#loading {background:#353535eb}
+}
+@media(prefers-reduced-transparency:reduce) {
+  .topbar,.fragment-box,.brief-note,.material-card,.left-column > .material-shelf,dialog,.history-panel,#loading {background:#353535; backdrop-filter:none; -webkit-backdrop-filter:none}
+  .puzzle-slot:before {backdrop-filter:none; -webkit-backdrop-filter:none; background:#484848}
+  .paper {background:#383838}
+}
+@media(prefers-contrast:more) {
+  .topbar,.fragment-box,.brief-note,.material-card,dialog,.history-panel {border-color:#fff9}
+  label,.material-copy small,.piece-weight,.slot-mono {color:#fff}
+}
+
+/* Soft cyan, cream and mint diffusion sampled visually from IMG_4095.HEIC. */
+body:not(.has-base-image) {
+  color-scheme:light;
+  color:#343b3e;
+  --ink:#343b3e;
+  --muted:#677275;
+  --glass-fill:linear-gradient(145deg,#ffffff75,#ffffff24 45%,#ffffff42);
+  --glass-shadow:inset 0 1px 1px #ffffffed,inset 1px 0 1px #ffffff70,inset -1px -1px 1px #ffffff28,0 10px 30px #3c686b0c;
+  background-color:#fff;
+  background-image:
+    radial-gradient(ellipse 44% 53% at 78% 33%,#ffebc2ed 0%,#fff0d1b3 34%,#fff4dc38 62%,transparent 83%),
+    radial-gradient(ellipse 44% 46% at 85% 64%,#baffeddf 0%,#cefff08c 38%,transparent 80%),
+    radial-gradient(ellipse 48% 57% at 10% 57%,#bceef9ed 0%,#caf3fac9 34%,#e1f9fc55 66%,transparent 90%);
+  background-attachment:fixed;
+}
+body:not(.has-base-image):before {background:none}
+body:not(.has-base-image) .topbar,
+body:not(.has-base-image) dialog,
+body:not(.has-base-image) .history-panel {
+  -webkit-backdrop-filter:blur(28px) saturate(115%);
+  backdrop-filter:blur(28px) saturate(115%);
+}
+body:not(.has-base-image) dialog {color:#343b3e}
+body:not(.has-base-image) dialog::backdrop,
+body:not(.has-base-image) .scrim,
+body:not(.has-base-image) .scrim:hover {background:#354c5014}
+body:not(.has-base-image) .fragment-box {
+  box-shadow:var(--glass-shadow),0 4px 0 #ffffff80,0 7px 0 #75939416,0 18px 26px #496c7012;
+}
+body:not(.has-base-image) .fragment-box:before {
+  background:linear-gradient(145deg,#658c8d08,#ffffff18);
+  border-color:#ffffffa0;
+  box-shadow:inset 0 5px 12px #496c7010,inset 0 -1px 0 #ffffffa0;
+}
+body:not(.has-base-image) .paper {border-color:#ffffffa0}
+body:not(.has-base-image) .puzzle-slot .piece-shape path.glass-body {fill-opacity:.6;stroke:#fff;stroke-opacity:.95}
+body:not(.has-base-image) .piece-shape {filter:drop-shadow(0 4px 7px #4a6a6c16)}
+body:not(.has-base-image) .empty-slot,
+body:not(.has-base-image) .slot-material,
+body:not(.has-base-image) input:not([type=file]),
+body:not(.has-base-image) textarea,
+body:not(.has-base-image) select,
+body:not(.has-base-image) pre,
+body:not(.has-base-image) #copy-prompt,
+body:not(.has-base-image) .mix-control {background:#ffffff30;color:#455154;border-color:#738f902b}
+body:not(.has-base-image) .brief-note textarea {background:transparent}
+body:not(.has-base-image) .wordmark h1,
+body:not(.has-base-image) .wordmark svg,
+body:not(.has-base-image) .top-actions > button:not(.primary),
+body:not(.has-base-image) .table-tools button,
+body:not(.has-base-image) .box-heading h2,
+body:not(.has-base-image) .piece-heading h2,
+body:not(.has-base-image) .piece-heading svg,
+body:not(.has-base-image) .piece-heading .slot-upload,
+body:not(.has-base-image) .shelf-heading h2,
+body:not(.has-base-image) .material-copy strong,
+body:not(.has-base-image) .panel-heading h2,
+body:not(.has-base-image) .dialog-heading h2,
+body:not(.has-base-image) .history-item strong,
+body:not(.has-base-image) .comparison-grid figcaption,
+body:not(.has-base-image) .note-heading label,
+body:not(.has-base-image) .note-heading button,
+body:not(.has-base-image) .brief-note #attach,
+body:not(.has-base-image) .material-shelf > .add-material,
+body:not(.has-base-image) .category-toolbar button {color:#3f4d50;text-shadow:none}
+body:not(.has-base-image) .top-actions #save-status,
+body:not(.has-base-image) .top-actions #history-count,
+body:not(.has-base-image) .material-copy small,
+body:not(.has-base-image) .material-edit,
+body:not(.has-base-image) .piece-heading > span,
+body:not(.has-base-image) .slot-mono,
+body:not(.has-base-image) .piece-toggle,
+body:not(.has-base-image) .piece-weight,
+body:not(.has-base-image) .mix-values,
+body:not(.has-base-image) .slot-material button,
+body:not(.has-base-image) .panel-heading button,
+body:not(.has-base-image) .dialog-heading button,
+body:not(.has-base-image) .reference-row button,
+body:not(.has-base-image) label,
+body:not(.has-base-image) #compare-empty,
+body:not(.has-base-image) .history-item small,
+body:not(.has-base-image) #history-empty,
+body:not(.has-base-image) .paper figcaption,
+body:not(.has-base-image) .paper #result-meta,
+body:not(.has-base-image) .brief-note #source-preview,
+body:not(.has-base-image) .brief-note #remove-source {color:#647478}
+body:not(.has-base-image) .brief-note textarea::placeholder {color:#77898b}
+body:not(.has-base-image) .piece-resize {color:#556b6f}
+body:not(.has-base-image) .primary {color:#344a4e;text-shadow:0 1px #ffffff90;border-color:#ffffffd9}
+body:not(.has-base-image) .primary:disabled {color:#7e92968c;border-color:#ffffff70;background:#ffffff20}
+body:not(.has-base-image) button:hover {background:#ffffff60}
+body:not(.has-base-image) .category-toolbar option {background:#f7fbfa;color:#344a4e}
+body:not(.has-base-image) :is(button,input,textarea,select,[tabindex]):focus-visible {outline-color:#6d8c90}
+body:not(.has-base-image) #message {color:#7a5e45}
+@media(prefers-reduced-transparency:reduce) {
+  body:not(.has-base-image) :is(.topbar,.fragment-box,.brief-note,.material-card,.material-shelf,dialog,.history-panel,#loading) {background:#f4f8f6}
+}
+
+/* Thicker neutral optical edges separate glass from the pastel backdrop. */
+body {
+  --glass-fill:linear-gradient(132deg,#ffffff59 0%,#ffffff12 34%,#ffffff06 65%,#ffffff32 100%);
+  --glass-shadow:inset 0 2px 1px #ffffffe6,inset 2px 0 2px #ffffff99,inset -1px -2px 2px #ffffff6b,inset 0 -5px 9px #273b3d0c,0 0 0 1px #35484b20,0 3px 5px #263b3e12,0 18px 38px #263b3e20;
+}
+body:not(.has-base-image) {
+  --glass-fill:linear-gradient(132deg,#ffffff80 0%,#ffffff26 34%,#ffffff0d 65%,#ffffff59 100%);
+  --glass-shadow:inset 0 2px 1px #fff,inset 2px 0 2px #ffffffc9,inset -1px -2px 2px #ffffffa6,inset 0 -5px 9px #273b3d0c,0 0 0 1px #8194961a,0 3px 5px #263b3e12,0 18px 38px #627b7e16;
+}
+.topbar,.brief-note,.material-card,.left-column > .material-shelf,dialog,.history-panel {
+  background:var(--glass-fill);
+  border-color:#ffffffb3;
+  box-shadow:var(--glass-shadow);
+}
+.topbar,.brief-note,.material-card,.left-column > .material-shelf {
+  -webkit-backdrop-filter:blur(18px) saturate(125%) contrast(104%);
+  backdrop-filter:blur(18px) saturate(125%) contrast(104%);
+}
+.fragment-box {
+  background:linear-gradient(135deg,#ffffff61,#ffffff12 48%,#ffffff30);
+  border-color:#ffffffd9;
+  box-shadow:inset 0 3px 2px #ffffffd9,inset 3px 0 3px #ffffff80,inset -3px -3px 6px #263b3e18,0 0 0 1px #8194961c,0 5px 0 #ffffff99,0 8px 0 #7e8e902e,0 10px 1px #ffffff80,0 22px 32px #627b7e18;
+}
+body:not(.has-base-image) .fragment-box {
+  box-shadow:inset 0 3px 2px #fff,inset 3px 0 3px #ffffffcc,inset -3px -3px 6px #263b3e18,0 0 0 1px #8194961c,0 5px 0 #ffffffb3,0 8px 0 #aababb22,0 10px 1px #ffffff99,0 22px 32px #627b7e18;
+}
+.fragment-box:after {
+  inset:4px; border:1px solid #ffffffb3; border-bottom-width:4px;
+  box-shadow:inset 0 1px 0 #ffffffd9,0 1px 2px #263b3e19;
+}
+body:not(.has-base-image) .fragment-box:before {
+  background:linear-gradient(145deg,#4054580e,#ffffff16 65%);
+  border-color:#a5b8ba26;
+  box-shadow:inset 0 5px 12px #344f531a,inset 1px 0 3px #7891930e,0 1px 0 #ffffffed;
+}
+.paper,body:not(.has-base-image) .paper {
+  background:linear-gradient(125deg,#ffffff21,#ffffff06 55%,#ffffff19);
+  border-color:#ffffffbf;
+  box-shadow:inset 0 2px 1px #ffffffc9,inset 2px 0 2px #ffffff73,inset -1px -1px 1px #ffffff8c,0 0 0 1px #42585b26,0 10px 30px #314b5017;
+}
+.paper:before,body:not(.has-base-image) .paper:before {
+  inset:4px; border-color:#ffffff80;
+  box-shadow:inset 0 1px 2px #40575b10;
+}
+.piece-shape,body:not(.has-base-image) .piece-shape {
+  filter:drop-shadow(0 1px 0 #92a5a626) drop-shadow(0 -1px 0 #ffffffed) drop-shadow(0 5px 4px #7891931a) drop-shadow(0 10px 12px #7891930e);
+}
+.puzzle-slot .piece-shape path.glass-body,
+.puzzle-slot.occupied .piece-shape path.glass-body,
+.puzzle-slot.mixed .piece-shape path.glass-body,
+.has-base-image .on-picture .piece-shape path.glass-body,
+body:not(.has-base-image) .puzzle-slot .piece-shape path.glass-body {
+  fill-opacity:.72; stroke:var(--piece-rim);stroke-width:1.7;stroke-opacity:1;
+}
+.puzzle-slot .piece-shape path.glass-rim {stroke:#ffffff;stroke-width:4;stroke-opacity:.32}
+.puzzle-slot:before {
+  background:linear-gradient(125deg,#ffffff40,transparent 30%,#ffffff03 60%,#ffffff30);
+  -webkit-backdrop-filter:blur(9px) saturate(135%) contrast(108%);
+  backdrop-filter:blur(9px) saturate(135%) contrast(108%);
+}
+.material-card {border-radius:14px}
+.material-card:hover {box-shadow:var(--glass-shadow),0 5px 15px #263b3e12}
+body:not(.has-base-image) .brief-note {border-color:#ffffffe6}
+@media(prefers-reduced-transparency:reduce) {
+  body:not(.has-base-image) :is(.topbar,.brief-note,.fragment-box,.material-card,.material-shelf,.paper,dialog,.history-panel) {background:#f4f8f6;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+/* Pale optical rims, with the stronger reflection carried by white light. */
+body:not(.has-base-image) .piece-shape,.piece-shape {
+  filter:drop-shadow(0 1px 0 #9aadae26) drop-shadow(0 -1px 0 #ffffffed) drop-shadow(0 4px 5px #627d7f16);
+}
+.paper,body:not(.has-base-image) .paper {box-shadow:inset 0 2px 1px #ffffffc9,inset 2px 0 2px #ffffff73,inset -1px -1px 1px #ffffff8c,0 0 0 1px #8b9fa01c,0 10px 26px #627d7f12}
+
+/* Categories are physical folders, opened in place. */
+.category-toolbar {justify-content:space-between;flex-wrap:wrap}
+.category-toolbar #add-category {margin-left:auto}
+#category-current {font-size:14px;font-weight:500}
+.category-folders {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px;width:100%;padding:10px 1px 5px}
+.category-folder {
+  position:relative;min-width:0;text-align:left;padding:13px 11px 10px;
+  border:1px solid #ffffffb3;border-radius:4px 14px 14px 14px;
+  background:var(--glass-fill);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);
+}
+.category-folder:before {
+  content:'';position:absolute;left:-1px;top:-8px;width:44%;height:9px;
+  border:1px solid #ffffffb3;border-bottom:0;border-radius:8px 8px 0 0;background:#ffffff55;
+}
+.folder-previews {display:flex;align-items:center;justify-content:center;height:62px;margin-bottom:10px}
+.folder-previews img {width:44%;height:57px;object-fit:cover;border-radius:5px;border:2px solid #ffffffb3;box-shadow:0 3px 7px #43595c20;transform:rotate(-7deg)}
+.folder-previews img + img {margin-left:-23%;transform:rotate(5deg)}
+.folder-previews img:nth-child(3) {transform:rotate(12deg)}
+.folder-previews:empty {border:1px dashed #82989940;border-radius:7px;background:#ffffff0a}
+.category-folder strong {display:block;font-size:14px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.category-folder small {display:block;font-size:12px;opacity:.72;margin-top:3px}
+.category-folder:hover {background:#ffffff40}
+
+/* Readable typography across the creation desk. */
+body {font-size:15px}
+.wordmark h1 {font-size:18px}
+.top-actions button,.top-actions .primary {font-size:14px}
+.top-actions #save-status,.top-actions #history-count {font-size:12px}
+.box-heading h2,.shelf-heading h2 {font-size:15px}
+.piece-heading h2,.piece-tray .piece-heading h2,.on-picture .piece-heading h2 {font-size:14px}
+.piece-heading > span,.slot-mono,.piece-toggle,.piece-weight,.mix-values {font-size:11px}
+.piece-weight {right:32px}
+.empty-slot,.piece-tray .empty-slot {font-size:12px}
+.slot-material,.piece-tray .slot-material {font-size:12px}
+.material-copy strong {font-size:15px}
+.material-copy small,.shelf-heading span {font-size:12px}
+.material-card {height:auto;min-height:82px;max-width:none}
+.material-swatch {width:44px;height:49px}
+.material-edit {font-size:20px}
+.material-shelf > .add-material,.category-toolbar button {font-size:13px;height:auto;min-height:40px}
+.brief-note textarea {font-size:15px;height:43px;min-height:43px}
+.note-heading label,.brief-note #attach {font-size:13px}
+.table-tools button {font-size:14px}
+.paper figcaption,.paper #result-meta {font-size:11px}
+.panel-heading h2,.dialog-heading h2 {font-size:18px}
+label {font-size:14px}
+input:not([type=file]),textarea,select {font-size:15px}
+.primary,.dialog-actions .primary {font-size:14px}
+.history-item strong {font-size:14px}
+.history-item small,#history-empty,#compare-empty,.comparison-grid figcaption {font-size:13px}
+#loading,#message {font-size:13px}
+pre,#copy-prompt {font-size:13px}
+.reference-row button {font-size:13px}
+@media(max-width:700px) {
+  .wordmark h1{font-size:15px}
+  .top-actions > button:not(.primary),.top-actions .primary{font-size:12px}
+  .topbar{padding:0 10px}
+  .piece-tray .puzzle-slot{min-height:146px}
+  .table-tools{gap:8px}
+}
+
+/* Completed artwork occupies the picture; its controls live beneath it. */
+.has-result .collage {grid-template-rows:auto minmax(340px,1fr) auto auto}
+.has-result .tabletop {height:auto;min-height:calc(100svh - 124px)}
+.has-result .left-column {max-height:calc(100svh - 130px)}
+.has-result .paper {min-height:440px}
+.has-result .stage {min-height:400px}
+.result-pieces {
+  min-width:0;padding:20px 18px 18px;margin-top:4px;
+  border:1px solid #ffffffb3;border-radius:20px;
+  background:var(--glass-fill);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.result-pieces h2 {font-size:14px;font-weight:500;margin-bottom:20px}
+.result-piece-tray {display:flex;flex-wrap:wrap;gap:25px 20px;align-items:flex-start;padding:5px 5px 8px;min-height:40px}
+.result-piece-tray .puzzle-slot.on-picture {
+  position:relative;left:auto!important;top:auto!important;
+  width:calc(190px * var(--piece-scale,1));min-height:150px;
+  max-width:100%;padding:18px 18px 30px;transform:none;
+  flex:0 0 auto;transition:width .1s;
+}
+.result-piece-tray .piece-heading > span {display:none}
+.result-piece-tray .piece-heading {cursor:grab}
+.result-piece-tray .piece-weight {font-size:11px}
+.result-piece-tray:empty:after {content:'暂无参与生成的碎片';font-size:13px;opacity:.65}
+@media(max-width:700px){
+  .has-result .collage{height:auto;grid-template-rows:auto 420px auto auto}
+  .has-result .left-column{max-height:none}
+  .has-result .paper{min-height:0}
+  .has-result .stage{min-height:0}
+  .result-piece-tray{gap:24px 16px}
+  .result-piece-tray .puzzle-slot.on-picture{width:calc(170px * var(--piece-scale,1))!important}
+}

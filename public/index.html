@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>风格拼图</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/liquid-glass.css"><link rel="stylesheet" href="/clear-glass.css">
+</head>
+<body>
+<img id="ambient-image" class="ambient-image" alt="" aria-hidden="true" hidden>
+<header class="topbar"><div class="wordmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6c-2 4 6 4 4 0h6v6c-4-2-4 6 0 4v6h-6c2-4-6-4-4 0H4v-6c4 2 4-6 0-4z"/></svg><h1>风格拼图</h1></div><div class="top-actions"><span id="save-status" role="status">正在恢复…</span><button id="import-work" type="button">导入作品</button><button id="new-work" type="button">新拼图</button><button id="toggle-history" type="button" aria-expanded="false" aria-controls="history-panel">作品历史 <span id="history-count"></span></button><button id="generate" class="primary" type="button" disabled>生成作品 <span aria-hidden="true">↗</span></button></div></header>
+<main id="workbench">
+ <div class="tabletop" id="tabletop">
+  <div class="left-column">
+  <aside id="fragment-box" class="fragment-box" aria-labelledby="fragment-title">
+   <div class="box-heading"><h2 id="fragment-title">碎片盒</h2></div>
+   <div id="piece-tray" class="piece-tray"><div class="puzzle-slot slot-palette" data-slot="palette"></div>
+<div class="puzzle-slot slot-texture" data-slot="texture"></div>
+<div class="puzzle-slot slot-form" data-slot="form"></div>
+<div class="puzzle-slot slot-composition" data-slot="composition"></div>
+<div class="puzzle-slot slot-lighting" data-slot="lighting"></div></div>
+  </aside>
+   <section class="material-shelf" aria-labelledby="material-heading"><div class="shelf-heading"><h2 id="material-heading">风格素材</h2><span id="gesture-hint"></span></div><div class="category-toolbar"><button id="category-back" type="button" hidden>‹ 所有分类</button><span id="category-current" hidden></span><button id="add-category" type="button" aria-label="新建素材分类">＋ 分类</button></div><div id="category-folders" class="category-folders" aria-label="素材分类"></div><div id="materials" class="materials"></div><button id="upload-material" class="add-material" type="button"><span aria-hidden="true">＋</span> 上传本地图片</button><button id="add-material" class="add-material" type="button"><span aria-hidden="true">＋</span> 添加素材</button></section>
+  </div>
+  <section class="collage" aria-label="拼贴区域">
+   <section class="brief-note"><div class="note-heading"><label for="topic">主题</label><button id="edit-brief" type="button" aria-label="编辑其他创作要求">···</button></div><textarea id="topic" maxlength="800" rows="3" placeholder="这次想画什么？" aria-label="创作主题"></textarea><button id="attach" type="button">＋ 上传底图</button><div id="source-preview" hidden><img id="source-img" alt="参考原图"><span id="source-name"></span><button id="remove-source" type="button" aria-label="移除底图">×</button></div></section>
+   <figure class="paper"><div id="stage" class="stage" aria-label="主画面"><div id="empty" class="paper-placeholder" aria-hidden="true"></div><div id="piece-layer" class="piece-layer"></div><img id="source-on-paper" alt="底图" hidden><img id="artwork" alt="生成的风格融合画作" hidden><div id="loading" hidden role="status"><span id="result-state"></span><span id="elapsed"></span></div></div><figcaption><span id="result-title">作品</span><span id="result-meta"></span></figcaption></figure>
+   <div class="table-tools"><button id="inspect" type="button" disabled>查看指令</button><button id="compare-image" type="button" hidden>查看对比</button><button id="download-image" type="button" hidden>保存图片 ↓</button><button id="download-record" type="button" hidden>导出拼图</button></div>
+   <section id="result-pieces" class="result-pieces" aria-label="创作碎片" hidden><h2>创作碎片</h2><div id="result-piece-tray" class="result-piece-tray"></div></section>
+  </section>
+ </div>
+ <div id="message" role="status" aria-live="polite"></div>
+</main>
+<button id="history-scrim" class="scrim" type="button" aria-label="关闭作品历史" hidden></button>
+<aside id="history-panel" class="history-panel" role="dialog" aria-modal="true" aria-labelledby="history-title" hidden><div class="panel-heading"><h2 id="history-title">作品历史</h2><button id="close-history" type="button" aria-label="关闭作品历史">×</button></div><div id="history"></div><p id="history-empty">暂无作品</p></aside>
+<dialog id="material-dialog"><form id="material-form"><div class="dialog-heading"><h2 id="material-title">风格素材</h2><button id="close-material" type="button" aria-label="关闭素材编辑">×</button></div><label for="material-name">艺术家或流派</label><input id="material-name" maxlength="100" required autocomplete="off"><label for="material-category">分类</label><input id="material-category" list="category-options" maxlength="40" autocomplete="off" placeholder="未分类"><datalist id="category-options"></datalist><label for="material-features">视觉特征</label><textarea id="material-features" maxlength="500" rows="3"></textarea><div class="reference-row"><button id="choose-reference" type="button">＋ 参考作品</button><button id="remove-reference" type="button" hidden>移除</button></div><img id="material-reference" alt="素材参考作品" hidden><div class="dialog-actions"><button id="delete-material" class="danger" type="button" hidden>移除素材</button><button class="primary" type="submit">放到创作台</button></div></form></dialog>
+<dialog id="category-dialog"><form id="category-form"><div class="dialog-heading"><h2>新建分类</h2><button id="close-category" type="button" aria-label="关闭新建分类">×</button></div><label for="category-name">分类名称</label><input id="category-name" maxlength="40" required autocomplete="off"><div class="dialog-actions"><button class="primary" type="submit">创建</button></div></form></dialog>
+<dialog id="brief-dialog"><div class="dialog-heading"><h2>创作要求</h2><button id="close-brief" type="button" aria-label="关闭创作要求">×</button></div><label for="keep">保持内容</label><textarea id="keep" maxlength="500" rows="3"></textarea><label for="note">补充要求</label><textarea id="note" maxlength="350" rows="3"></textarea><div class="dialog-actions"><button id="done-brief" class="primary" type="button">完成</button></div></dialog>
+<dialog id="compare-dialog" aria-labelledby="compare-title"><div class="dialog-heading"><h2 id="compare-title">作品对比</h2><button id="close-compare" type="button" aria-label="关闭对比">×</button></div><div class="comparison-grid"><figure><figcaption>底图</figcaption><div class="comparison-image"><img id="compare-source" alt="生成时使用的底图" hidden><span id="compare-empty" hidden>未使用底图</span></div></figure><figure><figcaption>生成结果</figcaption><div class="comparison-image"><img id="compare-result" alt="生成后的作品"></div></figure></div><div class="dialog-actions"><button id="save-comparison-result" class="primary" type="button">保存图片 ↓</button></div></dialog>
+<dialog id="prompt-dialog"><div class="dialog-heading"><h2>生成指令</h2><button id="close-dialog" type="button" aria-label="关闭生成指令">×</button></div><pre id="prompt-text"></pre><button id="copy-prompt" type="button">复制</button></dialog>
+<input type="file" id="work-files" accept="application/json,.json" multiple hidden><input type="file" id="local-material" accept="image/png,image/jpeg,image/webp" multiple hidden><input type="file" id="source" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="reference" accept="image/png,image/jpeg,image/webp" hidden>
+<script src="/app.js" type="module"></script>
+</body></html>

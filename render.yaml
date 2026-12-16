@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: style-puzzle-classroom
+    runtime: node
+    plan: free
+    buildCommand: npm install --ignore-scripts
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: IMAGE_PROVIDER
+        value: flux
+      - key: BFL_API_KEY
+        sync: false
+      - key: DEMO_ACCESS_CODE
+        sync: false
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: API_TIMEOUT_MS
+        value: "180000"

@@ -1,0 +1,81 @@
+{
+  "model": "gemini-3.8-flash",
+  "endpoint": "https://yunzhicode.com/v1/chat/completions",
+  "temperature": 0,
+  "evaluationStartedAt": "2026-12-16T11:39:37.479Z",
+  "referenceOrder": [
+    "monet-thames.jpg",
+    "monet-water-lilies.jpg",
+    "monet-sunrise.jpg",
+    "magritte-lovers.jpg",
+    "magritte-false-mirror.png",
+    "magritte-assassin.jpg"
+  ],
+  "imageOrder": "前3张风格A，中间3张风格B，最后1张待评分图",
+  "generationMetadata": {
+    "id": "G01",
+    "model": "FLUX 3.1 Image",
+    "createdAt": "2026-12-16T11:31:45.535Z",
+    "seconds": 11,
+    "image": "../G01.jpg",
+    "recordOrigin": "通过与界面相同的本地 /api/generate 后端生成",
+    "settingsFile": "G01-settings.json",
+    "promptFile": "G01-prompt.txt",
+    "weights": {
+      "palette": 144,
+      "texture": 156,
+      "form": 100,
+      "composition": 100
+    },
+    "formMix": 35
+  },
+  "responseModel": "gemini-3.8-flash",
+  "responseId": "chatcmpl-202612161139399507221638268d9d609zMf1n8",
+  "evaluationCompletedAt": "2026-12-16T11:40:01.821Z",
+  "usage": {
+    "prompt_tokens": 29330,
+    "completion_tokens": 1610,
+    "total_tokens": 30940,
+    "billing_usage": {
+      "source": "gemini_chat",
+      "semantic": "gemini",
+      "gemini_usage_metadata": {
+        "promptTokenCount": 29330,
+        "toolUsePromptTokenCount": 0,
+        "candidatesTokenCount": 319,
+        "totalTokenCount": 30940,
+        "thoughtsTokenCount": 1291,
+        "cachedContentTokenCount": 25140,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2793
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 26537
+          }
+        ],
+        "toolUsePromptTokensDetails": [],
+        "candidatesTokensDetails": []
+      }
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 25140,
+      "text_tokens": 2793,
+      "audio_tokens": 0,
+      "image_tokens": 26537
+    },
+    "completion_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0,
+      "reasoning_tokens": 1291
+    },
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "input_tokens_details": null,
+    "claude_cache_creation_5_m_tokens": 0,
+    "claude_cache_creation_1_h_tokens": 0
+  }
+}

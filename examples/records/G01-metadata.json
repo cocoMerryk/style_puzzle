@@ -1,0 +1,17 @@
+{
+  "id": "G01",
+  "model": "FLUX 3.1 Image",
+  "createdAt": "2026-12-16T11:31:45.535Z",
+  "seconds": 11,
+  "image": "../G01.jpg",
+  "recordOrigin": "通过与界面相同的本地 /api/generate 后端生成",
+  "settingsFile": "G01-settings.json",
+  "promptFile": "G01-prompt.txt",
+  "weights": {
+    "palette": 144,
+    "texture": 156,
+    "form": 100,
+    "composition": 100
+  },
+  "formMix": 35
+}

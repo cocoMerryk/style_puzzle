@@ -1,0 +1,13 @@
+{
+  "name": "style-puzzle-classroom",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node api/server.mjs",
+    "test": "node --test api/*.test.mjs"
+  }
+}
